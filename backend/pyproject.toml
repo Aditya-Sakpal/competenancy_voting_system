@@ -1,0 +1,31 @@
+[project]
+name = "competency-assessment-backend"
+version = "0.1.0"
+description = "Backend for a competency-based civic-knowledge assessment platform (research prototype)."
+requires-python = ">=3.12"
+readme = "README.md"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "SIM"]
+ignore = ["B008"]  # FastAPI uses callables in argument defaults (Depends/Query).
+
+[tool.ruff.lint.per-file-ignores]
+"alembic/*" = ["E501"]
+# Data-heavy modules with long, intentional content strings (prompts, question bank).
+"app/ai/offline_bank.py" = ["E501"]
+"app/ai/prompts.py" = ["E501", "SIM108"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
